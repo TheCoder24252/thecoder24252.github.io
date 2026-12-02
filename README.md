@@ -7,4 +7,4 @@
     </picture>
   </a>
 </p>
-<a href='https://thecoder24252.github.io/'>https://thecoder24252.github.io/</a>
+<a href='https://thecoder24252.github.io/' align='center'>https://thecoder24252.github.io/</a>
