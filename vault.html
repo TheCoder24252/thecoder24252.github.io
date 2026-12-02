@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fc">
+  <title>Vault - Password Manager</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1e2b43;
+      --muted: #71809a;
+      --line: #e2e9f2;
+      --paper: #fff;
+      --canvas: #f3f7fc;
+      --surface: #f7f9fc;
+      --accent: #3478e5;
+      --accent-strong: #1f5fbf;
+      --accent-soft: #eaf2ff;
+      --button-bg: #1e2b43;
+      --button-hover: #34445f;
+      --success: #27866d;
+      --shadow: 0 18px 50px rgba(32, 54, 88, .1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --ink: #e8eef8;
+        --muted: #a0aec1;
+        --line: #313e52;
+        --paper: #182232;
+        --canvas: #0e1624;
+        --surface: #202c3e;
+        --accent: #82b2ff;
+        --accent-strong: #a9c9ff;
+        --accent-soft: #203653;
+        --button-bg: #2867c7;
+        --button-hover: #3579dd;
+        --success: #65d6a5;
+        --shadow: 0 18px 50px rgba(0, 0, 0, .35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 20px;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 0, var(--accent-soft), transparent 48%),
+        var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(720px, 100%);
+      padding: clamp(26px, 7vw, 56px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      place-items: center;
+      border-radius: 19px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .brand-mark svg { width: 28px; height: 28px; }
+    .eyebrow { margin: 0 0 10px; color: var(--accent-strong); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(32px, 7vw, 48px); letter-spacing: -1.8px; line-height: 1.08; }
+    .description { max-width: 520px; margin: 18px auto 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .highlight {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .highlight strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .highlight span { color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .download-button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: var(--button-bg);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background .16s ease, transform .16s ease;
+    }
+
+    .download-button:hover { transform: translateY(-1px); background: var(--button-hover); }
+    .download-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .download-button.secondary { border-color: var(--line); background: var(--paper); color: var(--ink); }
+    .download-button.secondary:hover { background: var(--surface); }
+    .download-button svg { width: 16px; height: 16px; }
+    .note { margin: 18px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    @media (max-width: 560px) {
+      body { padding: 16px; }
+      .page { padding: 28px 20px; border-radius: 22px; }
+      .highlights { grid-template-columns: 1fr; text-align: center; }
+      .downloads { flex-direction: column; }
+      .download-button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="10" width="14" height="11" rx="3"></rect>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        <path d="M12 14v3"></path>
+      </svg>
+    </div>
+    <p class="eyebrow">Vault password manager</p>
+    <h1>Your logins, in one safe place.</h1>
+    <p class="description">
+      Vault helps you securely manage website logins and authenticator codes.
+      Keep your credentials encrypted with your master password, generate strong
+      passwords, and fill saved details when you need them.
+    </p>
+
+    <section class="highlights" aria-label="Vault features">
+      <div class="highlight">
+        <strong>Encrypted storage</strong>
+        <span>Your vault is protected by your master password.</span>
+      </div>
+      <div class="highlight">
+        <strong>Strong passwords</strong>
+        <span>Generate secure passwords for new accounts.</span>
+      </div>
+      <div class="highlight">
+        <strong>Quick autofill</strong>
+        <span>Find saved logins and fill matching website fields.</span>
+      </div>
+    </section>
+
+    <nav class="downloads" aria-label="Extension downloads">
+      <a class="download-button" href="#" id="unpacked-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 17v3h14v-3"></path>
+        </svg>
+        Download unpacked extension
+      </a>
+      <a class="download-button secondary" href="#" id="packed-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 17v3h14v-3"></path>
+        </svg>
+        Download packed extension
+      </a>
+    </nav>
+    <p class="note">Choose the package that matches how you want to install Vault.</p>
+  </main>
+</body>
+</html>
